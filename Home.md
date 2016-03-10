@@ -1,0 +1,1 @@
+This library is the microcontroller side of my DiyOnXbee openhab plugin.
