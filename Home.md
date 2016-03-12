@@ -5,7 +5,7 @@ Example usage from Arduino:
     #include <DHT.h>
     #include <AnalogSensor.h>
     #include <GenericSensor.h>
-    //#include <Dimmer.h>
+    #include <Dimmer.h>
     #include <Sensors.h>
     #include <RGB.h>
     
@@ -13,7 +13,7 @@ Example usage from Arduino:
     #define DHTPIN 4     // what pin we're connected to
     #define DHTTYPE DHT22   // DHT 22  (AM2302)
     
-    Sensors sensors(Serial, 3, 1);
+    Sensors sensors(Serial, 3, 2);
     
     DHT dht(DHTPIN, DHTTYPE);
 
@@ -30,13 +30,13 @@ Example usage from Arduino:
       Serial.begin(115200);
 
       int i = -1;
-      sensors.setSensor(++i, new AnalogSensor("Brightness", FOTOPIN, 5000, Serial));
-      sensors.setSensor(++i, new GenericSensor("Temperature", 3000, &printDhtTemperature, Serial));
-      sensors.setSensor(++i, new GenericSensor("Humidity", 3000, &printDhtHumidity, Serial));
+      sensors.setSensor(++i, new AnalogSensor("Brightness", FOTOPIN, 5000));
+      sensors.setSensor(++i, new GenericSensor("Temperature", 3000, &printDhtTemperature));
+      sensors.setSensor(++i, new GenericSensor("Humidity", 3000, &printDhtHumidity));
 
       i = -1;
-    //  sensors.setActor(++i, new Dimmer("Dimmer", 10, Serial));
-      sensors.setActor(++i, new RGB("Stripe", 7, 8, 9, Serial));
+      sensors.setActor(++i, new Dimmer("Dimmer", 10));
+      sensors.setActor(++i, new RGB("Stripe", 7, 8, 9));
     }
 
     void loop() {
